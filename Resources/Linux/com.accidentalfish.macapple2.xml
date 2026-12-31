@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The files MacApple2 opens, for the desktop's file manager. (Others use .do, .po, .bin and .sys for things of their own, so those are left to be opened from the app.) -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-macapple2-state">
+    <comment>MacApple2 save state</comment>
+    <generic-icon name="application-x-generic"/>
+    <glob pattern="*.macapple2state"/>
+  </mime-type>
+  <mime-type type="application/x-macapple2-disc">
+    <comment>Apple II disc image</comment>
+    <generic-icon name="media-floppy"/>
+    <magic priority="60">
+      <match type="string" offset="0" value="WOZ1"/>
+      <match type="string" offset="0" value="WOZ2"/>
+      <match type="string" offset="0" value="2IMG"/>
+    </magic>
+    <glob pattern="*.woz"/>
+    <glob pattern="*.dsk"/>
+    <glob pattern="*.nib"/>
+    <glob pattern="*.2mg"/>
+    <glob pattern="*.hdv"/>
+  </mime-type>
+  <mime-type type="text/x-6502-source">
+    <comment>6502 source</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.a65"/>
+  </mime-type>
+</mime-info>

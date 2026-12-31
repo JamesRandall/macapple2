@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=MacApple2
+GenericName=Apple II Emulator
+Comment=The Apple II, II+ and IIe: discs, BASIC and a debugger
+Exec=@EXEC@ %U
+Icon=com.accidentalfish.macapple2
+Terminal=false
+StartupNotify=true
+Categories=Game;Emulator;
+Keywords=Apple II;Apple IIe;Emulator;6502;BASIC;ProDOS;
+MimeType=application/x-macapple2-state;application/x-macapple2-disc;text/x-basic;text/x-6502-source;

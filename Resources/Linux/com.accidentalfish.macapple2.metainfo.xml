@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.accidentalfish.macapple2</id>
+  <name>MacApple2</name>
+  <summary>An Apple II emulator</summary>
+  <developer id="com.jamesdrandall">
+    <name>James Randall</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <url type="homepage">https://github.com/JamesRandall/macapple2</url>
+  <url type="bugtracker">https://github.com/JamesRandall/macapple2/issues</url>
+  <launchable type="desktop-id">com.accidentalfish.macapple2.desktop</launchable>
+  <description>
+    <p>
+      The Apple II+, IIe and Enhanced IIe, with two disc drives, hard discs, a
+      Mockingboard, a printer and a clock in their slots. It comes
+      with free ROMs and six programs of its own.
+    </p>
+    <ul>
+      <li>Colour, RGB, white, green and amber monitors</li>
+      <li>Discs you can look in, and copy files to and from</li>
+      <li>Save states, rewind, screenshots and movies</li>
+      <li>A debugger that steps backwards, through 6502 or BASIC</li>
+      <li>Tools for AI agents to work the Apple II you're watching</li>
+    </ul>
+  </description>
+  <categories>
+    <category>Game</category>
+    <category>Emulator</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <binary>macapple2</binary>
+    <mediatype>application/x-macapple2-disc</mediatype>
+  </provides>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>gamepad</control>
+  </supports>
+</component>

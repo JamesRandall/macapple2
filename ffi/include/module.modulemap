@@ -1,0 +1,5 @@
+module CA2 {
+    header "a2.h"
+    link "a2"
+    export *
+}

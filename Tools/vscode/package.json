@@ -1,0 +1,59 @@
+{
+  "name": "macapple2-debug",
+  "displayName": "MacApple2: Apple II debugger",
+  "description": "Debug 6502 programs on MacApple2, an Apple II emulator: breakpoints in your source, stepping forwards and backwards, registers, memory, disassembly and watchpoints.",
+  "version": "0.1.0",
+  "publisher": "AcornPlayground",
+  "license": "GPL-3.0-or-later",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Debuggers"],
+  "keywords": ["apple ii", "apple iie", "6502", "65c02", "assembly", "emulator"],
+  "main": "./extension.js",
+  "activationEvents": ["onDebugResolve:macapple2", "onDebugDynamicConfigurations:macapple2"],
+  "contributes": {
+    "configuration": {
+      "title": "MacApple2",
+      "properties": {
+        "macapple2.server": {
+          "type": "string",
+          "default": "",
+          "description": "Where macapple2-mcp is. Leave it empty to use the one in MacApple2, wherever the app is."
+        }
+      }
+    },
+    "languages": [{ "id": "6502", "aliases": ["6502 Assembly"], "extensions": [".asm", ".a65"] }],
+    "breakpoints": [{ "language": "asm" }, { "language": "6502" }, { "language": "ca65" }, { "language": "acme" }, { "language": "kickassembler" }, { "language": "64tass" }, { "language": "plaintext" }],
+    "debuggers": [
+      {
+        "type": "macapple2",
+        "label": "MacApple2 (Apple II)",
+        "configurationAttributes": {
+          "launch": {
+            "required": ["program"],
+            "properties": {
+              "program": { "type": "string", "description": "What to run: 6502 source (assembled by MacApple2, with its lines and labels), or a BASIC program, binary or disc." },
+              "symbols": { "type": "string", "description": "A symbol file to take names from, when the program isn’t source: VICE, ACME, 64tass, ca65 or KickAssembler." },
+              "disc": { "type": "string", "description": "A disc to put in with the program." },
+              "stopOnEntry": { "type": "boolean", "default": false, "description": "Stop at the program's first instruction, if it's source." },
+              "window": { "type": "boolean", "default": true, "description": "Run in the MacApple2 window. Otherwise on a hidden Apple II." }
+            }
+          },
+          "attach": {
+            "properties": {
+              "symbols": { "type": "string", "description": "A symbol file to take names from." },
+              "stopOnEntry": { "type": "boolean", "default": false, "description": "Stop as soon as it's attached." }
+            }
+          }
+        },
+        "initialConfigurations": [
+          { "type": "macapple2", "request": "launch", "name": "Run on MacApple2", "program": "${workspaceFolder}/main.asm" }
+        ],
+        "configurationSnippets": [
+          { "label": "MacApple2: Run a program", "body": { "type": "macapple2", "request": "launch", "name": "Run on MacApple2", "program": "^\"\\${workspaceFolder}/${1:main.asm}\"" } },
+          { "label": "MacApple2: Run a program, with symbols", "body": { "type": "macapple2", "request": "launch", "name": "Run it on MacApple2", "program": "^\"\\${workspaceFolder}/${1:dist/game.bin}\"", "symbols": "^\"\\${workspaceFolder}/${2:build/game.sym}\"" } },
+          { "label": "MacApple2: Attach to the Apple II in the window", "body": { "type": "macapple2", "request": "attach", "name": "Attach to MacApple2" } }
+        ]
+      }
+    ]
+  }
+}

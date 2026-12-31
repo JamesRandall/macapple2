@@ -1,0 +1,6 @@
+Description: Apple II emulator
+ MacApple2 emulates the Apple II+, the IIe and the Enhanced IIe, with two disc
+ drives, hard discs, a Mockingboard, a printer and a clock. It comes
+ with free ROMs. It has a game library, save states and rewind, a BASIC
+ editor, a debugger that steps backwards, and an MCP server for AI agents
+ (macapple2-mcp).
