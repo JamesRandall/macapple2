@@ -28,7 +28,7 @@ Apple's ROMs aren't free, so they aren't here, and nor are DOS 3.3 and ProDOS. M
 
 BASIC has Applesoft's statements, functions, tokens and error numbers. Shapes and lines may be a dot different here and there, a II+ has no tape commands, and there's no self-test. A program that has code of its own from inside Apple's ROMs, or jumps into the middle of a routine, needs Apple's. If you have your own Apple II's, drop them on *Machine ▸ ROMs*, in files with any names, and MacApple2 knows them by what's in them. The first Apple II always needs yours, as there's no free Integer BASIC here.
 
-**Nothing starts from a disc yet, unless you add a ROM.** MacApple2 hasn't got firmware of its own for the Disk II, hard disc and mouse cards. With a Disk II card's ROM of yours, floppies should start, but that hasn't been tried. Without it, discs can still be made, looked in, and copied to and from, and a BASIC or binary file on one can be run from the disc window. Hard discs can't start, and programs won't find the mouse.
+The Disk II, hard disc and mouse cards have ROMs of their own too, so discs start by themselves and programs find the mouse. They're written from the published descriptions of the hardware and of how programs call it. They only do what's published: a disc that jumps into the middle of Apple's Disk II code needs yours, which goes in the same way as the others. There's no DOS or ProDOS here, so a new disc has nothing on it to start until you copy a system to it.
 
 ## Building
 
@@ -100,7 +100,7 @@ The core's tests include two public suites:
 ## What it doesn't do yet
 
 - **No commercial software has been tried on it.** There was none to test with, so there's no saying yet what works.
-- **Discs don't start, and the mouse isn't found**, as the ROMs section says.
+- **The free ROMs for the cards are new.** They start discs of every format here, and answer when they're called as documented, but they haven't been tried with DOS 3.3, ProDOS or a program that uses the mouse. Nor has a real Disk II ROM.
 - There's no IIc or IIGS, and no serial card or cassette deck.
 - 13-sector discs in plain files can't be read.
 - States can't be swapped with other emulators.

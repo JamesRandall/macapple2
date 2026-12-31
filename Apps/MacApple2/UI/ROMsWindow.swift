@@ -143,7 +143,7 @@ struct ROMsWindow: View {
         switch k {
         case .machine: "Free: Microsoft’s 6502 BASIC, made into an Apple II’s, and a Monitor written for MacApple2. Programs that depend on Apple’s own code might need a real one."
         case .characters: "Free, and drawn for MacApple2: the letters are a slightly different shape."
-        case .disk: ROMs.has("disk2") ? "Free, and written for MacApple2." : "Not written yet, so discs need your card’s to start."
+        case .disk: "Free, and written for MacApple2."
         }
     }
 

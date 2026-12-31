@@ -107,6 +107,7 @@ Someone without a disc in who opens a program (BASIC, source or binary) gets to 
 | `monitor.asm` | The Monitor: ours |
 | `opcodes.asm`, `names.asm` | What the disassembler and the assembler know of the opcodes, reading hex, and the paddles: ours. On a II+ they're in the Monitor, and partly in the gaps in BASIC; on a IIe in its other ROM |
 | `eighty.asm` | The IIe's other ROM: 80 columns, its keyboard, and the assembler. Ours |
+| `disk2.asm`, `harddisc.asm`, `mouse.asm` | The cards'. Ours |
 | `characters.txt` | The letters, as pictures. Ours |
 | `place.py` | Fits what can go anywhere into the gaps between what can't, and writes `apple2-places.asm` and `apple2e-places.asm` |
 
@@ -118,7 +119,10 @@ The Monitor, the IIe's other ROM and what's added to BASIC are written from publ
 - The Monitor's commands and its published entry points, on a II+ and both IIes. A IIe has `!`, for assembling a line at a time.
 - 80 columns, and moving things between the two memories.
 
-`disk2.rom`, `harddisc.rom` and `mouse.rom` **are only zeros so far**, so with the free ROMs nothing starts from a disc, and there's no mouse for a program to find. A program that has code of its own from inside Apple's ROMs, or jumps into the middle of a routine, needs Apple's.
+- Starting from a floppy or a hard disc, and reading more sectors with $C65C, as DOS and ProDOS do.
+- The hard disc's calls, as ProDOS and a SmartPort's callers make them, and the mouse's eight.
+
+The cards' ROMs are written from published descriptions of the hardware and the interface, and haven't been compared with Apple's, or tried with DOS 3.3, ProDOS or programs that use the mouse. The Disk II's only knows about slot 6, and the mouse's has no PR# and IN# for BASIC. A program that has code of its own from inside Apple's ROMs, or jumps into the middle of a routine, needs Apple's.
 
 What's different from Applesoft:
 

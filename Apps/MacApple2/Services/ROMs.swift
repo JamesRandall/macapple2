@@ -41,15 +41,6 @@ final class ROMs {
     /// The choice that's MacApple2's own.
     static let own = "own"
 
-    /// Whether a card's own ROM has been written: they're only noughts until then.
-    static func has(_ card: String) -> Bool { written[card] ?? false }
-    private static let written = Dictionary(uniqueKeysWithValues: ["disk2", "harddisc", "mouse"].map { n in (n, (AppSettings.resource("roms/\(n).rom").flatMap { try? Data(contentsOf: $0) } ?? Data()).contains { $0 != 0 }) })
-    /// What to say about a disc that can't start, if it can't.
-    func whyNoStart(hard: Bool) -> String? {
-        if hard { return Self.has("harddisc") ? nil : "MacApple2 hasn’t a ROM for its hard disc card yet, so hard discs can’t start. The Discs window can still read what’s on them." }
-        return Self.has("disk2") || fitted(.disk) != nil ? nil : "MacApple2 hasn’t a ROM of its own for the disc drives’ card yet, so discs can’t start without yours: add it in the ROMs window. The Discs window can still read what’s on them."
-    }
-
     var folder: URL { AppSettings.folder("ROMs") }
     private(set) var all: [ROM] = []
 

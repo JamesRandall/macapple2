@@ -24,7 +24,7 @@ enum HardwareWindow {
         }
         model.track { model.subtitle = s.model.detail }
         let apple = SettingsWindow.toggle("Mouse", " ", \.mouseCard, changed)
-        apple.track { apple.subtitle = "A mouse card, in slot 2." + (ROMs.has("mouse") ? "" : " It hasn’t a ROM yet, so programs won’t find it.") + (s.mouse == .mouse ? "" : " Choose below that the computer’s mouse works it.") }
+        apple.track { apple.subtitle = "A mouse card, in slot 2." + (s.mouse == .mouse ? "" : " Choose below that the computer’s mouse works it.") }
         return PreferencesPage {
             PreferencesGroup(description: "Any change to the machine or its slots switches the Apple II off and on again.") {
                 model

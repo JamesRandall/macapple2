@@ -17,7 +17,7 @@ struct HardwareView: View {
             } footer: { Text("Any change to the machine or its slots switches the Apple II off and on again.").foregroundStyle(.secondary) }
             Section {
                 Toggle(isOn: change($s.printer)) { Text("Printer"); Text("In slot 1, and its paper comes out in the Print Centre: PR#1, and PR#0 to stop.") }
-                Toggle(isOn: change($s.mouseCard)) { Text("Mouse"); Text("A mouse card, in slot 2." + (ROMs.has("mouse") ? "" : " It hasn’t a ROM yet, so programs won’t find it.") + (s.mouse == .mouse ? "" : " Choose below that the Mac’s mouse works it.")) }
+                Toggle(isOn: change($s.mouseCard)) { Text("Mouse"); Text("A mouse card, in slot 2." + (s.mouse == .mouse ? "" : " Choose below that the Mac’s mouse works it.")) }
                 Toggle(isOn: change($s.mockingboard)) { Text("Mockingboard"); Text("In slot 4: six more voices, in stereo, for the games and music that know of it.") }
                 Toggle(isOn: change($s.clock)) { Text("Clock"); Text("In slot 5, so that ProDOS knows the date and time.") }
             } header: { Text("In the Slots") } footer: { Text("There are always two disc drives in slot 6, and slot 7’s for hard discs.").foregroundStyle(.secondary) }

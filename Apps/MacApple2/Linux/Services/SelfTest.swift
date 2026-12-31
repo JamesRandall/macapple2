@@ -182,22 +182,11 @@ enum SelfTest {
         let kept: Any? = try? h.ask { s -> Any in try s.command("disc", ["drive": 1, "do": "extract", "file": "HELLO", "text": true, "to": folder.appendingPathComponent("back.bas").path]) }
         check("a state has its discs", kept != nil && m.discs[0] != nil && (try? String(contentsOf: folder.appendingPathComponent("back.bas"), encoding: .utf8))?.contains("FROM A DISC") == true, m.error ?? "")
         for d in 0..<3 { m.ejectDisc(d) }
-        var expected = 0
-        for (d, hard) in [(discs[0], false), (discs[2], true)] {
-            // (With no ROM on its card, it says so. There's no system on either to start.)
-            let before = m.told.count, why = ROMs.shared.whyNoStart(hard: hard)
+        // (They start, and say that there's no system on them.)
+        for (d, place, says) in [(discs[0], 0, "THERE'S NO DOS"), (discs[2], 2, "THERE'S NO PRODOS")] {
             m.open(d)
-            check("opening \(d.lastPathComponent) says if it can't start", Array(m.told.dropFirst(before)) == (why.map { [$0] } ?? []), m.told.last ?? "")
-            expected += why == nil ? 0 : 1
-            await wait(0.8)
-            // (Over whichever window's in front.)
-            for w in Windows.ID.allCases.compactMap(Windows.existing) {
-                guard let d = adw_application_window_get_visible_dialog(cast(w.widget)) else { continue }
-                if !hard { await shoot(w, as: "cannot-start") }
-                adw_dialog_force_close(d)
-                await wait(0.4)
-            }
-            m.ejectDisc(hard ? 2 : 0)
+            check("\(d.lastPathComponent) starts", await until(8) { screen().contains(says) }, m.error ?? screen())
+            m.ejectDisc(place)
         }
         m.open(program)
         check("runs a program from a file", await until(8) { screen().contains("FROM A DISC") }, m.error ?? "")
@@ -263,7 +252,7 @@ enum SelfTest {
         let size = movie.flatMap { try? FileManager.default.attributesOfItem(atPath: $0.path)[.size] as? Int } ?? 0
         check("records a movie", size > 10_000, "\(size) bytes")
         m.screenshot()
-        check("no error so far", m.told.count == expected, "\(m.told)")
+        check("no error so far", m.told.isEmpty, "\(m.told)")
 
         m.debug(demo)
         let d = m.debugger
@@ -332,7 +321,7 @@ enum SelfTest {
         m.toggleSpeed(); await wait(0.5); m.toggleSpeed()
         m.switchOff()
         check("switches off", !m.isOn)
-        check("and no error since", m.told.count == expected, "\(m.told)")
+        check("and no error since", m.told.isEmpty, "\(m.told)")
         await reopens(demo)
     }
 }

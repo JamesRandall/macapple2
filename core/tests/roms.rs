@@ -48,6 +48,19 @@ fn the_roms_are_their_source() {
         }
         same(&format!("{name}.rom"), &rom);
     }
+    // The cards' are a page each.
+    for (name, first) in [("disk2", 0xC600usize), ("harddisc", 0xC700), ("mouse", 0xC200)] {
+        let (mut rom, mut next) = (vec![0u8; 256], first);
+        for l in &assembled(&format!("{name}.asm")).lines {
+            for (i, b) in l.bytes.iter().enumerate() {
+                let a = l.address as usize + i;
+                assert!((next..first + 256).contains(&a), "{name}: {a:X}: {}", l.source);
+                rom[a - first] = *b;
+                next = a + 1;
+            }
+        }
+        same(&format!("{name}.rom"), &rom);
+    }
     // Rows of eight pictures, 7 across and 8 down.
     let text = std::fs::read_to_string(dir().join("characters.txt")).unwrap();
     let rows: Vec<Vec<&str>> = text.lines().map(|l| l.split("  ").collect::<Vec<_>>()).filter(|r| r.len() == 8 && r.iter().all(|c| c.len() == 7 && c.chars().all(|c| c == '.' || c == '#'))).collect();
@@ -95,7 +108,10 @@ impl Mac {
         a.set_hardware(Hardware { model, ..Hardware::default() }, Roms::default()).unwrap();
         let mut m = Mac(a);
         m.run(1.0);
-        if !m.screen().contains(']') {
+        let name = if model == Model::Plus { "MACAPPLE ][" } else { "MacApple //e" };
+        assert_eq!(m.screen().lines().next().unwrap().trim(), name);
+        // (It's waiting for a disc.)
+        if !m.screen().ends_with(']') {
             m.0.reset();
             m.run(0.5);
         }
@@ -162,9 +178,8 @@ const ALL: [Model; 3] = [Model::Plus, Model::E, Model::Enhanced];
 
 #[test]
 fn starts() {
-    for (model, name) in [(Model::Plus, "MACAPPLE ]["), (Model::E, "MacApple //e"), (Model::Enhanced, "MacApple //e")] {
+    for model in [Model::Plus, Model::E, Model::Enhanced] {
         let mut m = Mac::new(model);
-        assert_eq!(m.screen().lines().next().unwrap().trim(), name);
         // RESET leaves a program alone, and the vectors say where it goes.
         m.types("10 PRINT \"STILL\";\"HERE\"\n");
         m.0.reset();

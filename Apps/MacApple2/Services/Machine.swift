@@ -245,7 +245,6 @@ final class Machine {
             program = u
             GameLibrary.shared.played(u, kind: r["kind"] as? String ?? "")
             if held { sync() } else { resume() }
-            if let place, let why = ROMs.shared.whyNoStart(hard: place > 1) { error = why }
         }
         AppSettings.shared.remember(u)
         Platform.noteRecent(u)
