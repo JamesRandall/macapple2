@@ -24,7 +24,7 @@ MacApple2 has no connection with Apple.
 Apple's ROMs aren't free, so they aren't here, and nor are DOS 3.3 and ProDOS. MacApple2 comes with ROMs of its own instead:
 
 - **BASIC** starts from Microsoft's own 6502 BASIC, which they published in 2025. What Applesoft has and that hasn't (graphics, `ONERR`, the screen and more) was written for MacApple2 from Apple's manuals.
-- **The Monitor**, the 80 columns and the letters were written and drawn for MacApple2. The published entry points are where they should be, but the code between them is different.
+- **The Monitor**, the 80 columns and the letters were written and drawn for MacApple2. The published entry points are where they should be. The code was written from published descriptions of what they do, and hasn't been compared with Apple's.
 
 BASIC has Applesoft's statements, functions, tokens and error numbers. Shapes and lines may be a dot different here and there, a II+ has no tape commands, and there's no self-test. A program that has code of its own from inside Apple's ROMs, or jumps into the middle of a routine, needs Apple's. If you have your own Apple II's, drop them on *Machine ▸ ROMs*, in files with any names, and MacApple2 knows them by what's in them. The first Apple II always needs yours, as there's no free Integer BASIC here.
 
