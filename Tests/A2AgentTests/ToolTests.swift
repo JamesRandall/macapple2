@@ -3,7 +3,12 @@ import Foundation
 import Testing
 @testable import A2Agent
 
-private func tools() -> A2Tools { A2Tools(machine: HeadlessMachine()) }
+/// At BASIC's prompt, as macapple2-mcp starts. (With no disc, it'd wait for one.)
+private func tools() -> A2Tools {
+    let machine = HeadlessMachine()
+    _ = try! machine.use { try $0.command("power_cycle", ["basic": true]) }
+    return A2Tools(machine: machine)
+}
 private func text(_ r: [String: Any]) -> String {
     (r["content"] as? [[String: Any]] ?? []).compactMap { $0["text"] as? String }.joined()
 }
